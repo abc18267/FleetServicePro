@@ -1,0 +1,76 @@
+{{- $company := site.Data.company -}}
+{{- $nav := site.Data.navigation -}}
+
+<footer class="bg-navy-950 text-gray-300">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Company info -->
+      <div>
+        <a href="/" class="inline-block">
+          <span class="text-xl font-bold text-white">
+            FleetService<span class="text-amber-400"> Pro</span>
+          </span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed">
+          {{ $company.tagline }}. Serving the greater St. Louis metro area with 25+ years of experience.
+        </p>
+        <div class="mt-4 space-y-2 text-sm">
+          <p>{{ $company.address.street }}</p>
+          <p>{{ $company.address.city }}, {{ $company.address.stateAbbr }} {{ $company.address.zip }}</p>
+          <a href="tel:{{ $company.phoneClean }}" class="block font-semibold text-amber-400 hover:text-amber-300">
+            {{ $company.phone }}
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Services</h3>
+        <ul class="mt-4 space-y-2">
+          {{- range $nav.footerServices }}
+          <li>
+            <a href="{{ .href }}" class="text-sm hover:text-white transition-colors">{{ .label }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <!-- Locations -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Service areas</h3>
+        <ul class="mt-4 space-y-2">
+          {{- range $nav.footerLocations }}
+          <li>
+            <a href="{{ .href }}" class="text-sm hover:text-white transition-colors">{{ .label }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <!-- Hours + Company -->
+      <div>
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Hours</h3>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>{{ $company.hours.weekday }}</li>
+          <li>{{ $company.hours.saturday }}</li>
+          <li>{{ $company.hours.sunday }}</li>
+        </ul>
+        <div class="mt-6">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Company</h3>
+          <ul class="mt-4 space-y-2">
+            <li>
+              <a href="/about/" class="text-sm hover:text-white transition-colors">About us</a>
+            </li>
+            <li>
+              <a href="/blog/" class="text-sm hover:text-white transition-colors">Blog</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 border-t border-gray-800 pt-8 text-center text-sm">
+      <p>&copy; {{ now.Year }} {{ $company.legalName }}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

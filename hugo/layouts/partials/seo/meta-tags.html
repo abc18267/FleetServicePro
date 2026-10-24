@@ -1,0 +1,20 @@
+{{- $siteUrl := site.Params.siteUrl | default "https://fleetservicepro.com" -}}
+{{- $title := .Title -}}
+{{- if .IsHome }}{{ $title = site.Title }}{{ else }}{{ $title = printf "%s | FleetService Pro" .Title }}{{ end -}}
+{{- $description := .Params.metaDescription | default .Description | default site.Params.description -}}
+{{- $fullUrl := printf "%s%s" $siteUrl .RelPermalink -}}
+
+<!-- Open Graph -->
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FleetService Pro">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ $fullUrl }}">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+
+<link rel="canonical" href="{{ $fullUrl }}">

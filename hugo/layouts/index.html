@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ partial "hero.html" . }}
+  {{ partial "trust-indicators.html" . }}
+  {{ partial "service-cards.html" . }}
+  {{ partial "testimonials.html" (dict "title" "Trusted by Fleets Across St. Louis" "subtitle" "See what our customers have to say about working with FleetService Pro.") }}
+  {{ partial "location-grid.html" . }}
+  {{ partial "cta-banner.html" . }}
+  {{ partial "contact-info.html" (dict "title" "Get a Free Quote" "context" "Tell us about your fleet needs and we'll get back to you within 24 hours.") }}
+
+  {{- partial "seo/local-business.html" . -}}
+  {{- partial "seo/breadcrumbs.html" (dict "items" (slice (dict "name" "Home" "href" "/")) "siteUrl" site.Params.siteUrl) -}}
+{{ end }}

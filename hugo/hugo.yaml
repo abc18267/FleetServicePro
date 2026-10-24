@@ -1,0 +1,39 @@
+baseURL: "https://fleetservicepro.com"
+languageCode: "en-us"
+title: "FleetService Pro | Heavy-Duty Truck Repair & Fleet Maintenance"
+
+enableRobotsTXT: false
+disableKinds:
+  - taxonomy
+  - term
+
+sitemap:
+  changefreq: "monthly"
+  priority: 0.5
+
+permalinks:
+  services: "/services/:slug/"
+  locations: "/locations/:slug/"
+  blog: "/blog/:slug/"
+
+params:
+  siteUrl: "https://fleetservicepro.com"
+  description: "Expert heavy-duty truck repair and fleet maintenance in the greater St. Louis metro area. ASE-certified technicians, 24/7 mobile service, and custom fleet programs. Call (618) 555-0142."
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static
+      target: static
+    - source: content
+      target: content
+    - source: data
+      target: data
+    - source: layouts
+      target: layouts

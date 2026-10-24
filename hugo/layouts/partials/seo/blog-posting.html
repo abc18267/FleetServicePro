@@ -1,0 +1,25 @@
+{{- $company := site.Data.company -}}
+{{- $siteUrl := site.Params.siteUrl | default "https://fleetservicepro.com" -}}
+{{- $fullUrl := printf "%s%s" $siteUrl .RelPermalink -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ .Title | jsonify }},
+  "description": {{ .Description | jsonify }},
+  "datePublished": {{ .Date.Format "2006-01-02" | jsonify }},
+  "author": {
+    "@type": "Organization",
+    "name": {{ .Params.author | jsonify }}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ $company.name | jsonify }}
+  },
+  "url": {{ $fullUrl | jsonify }},
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": {{ $fullUrl | jsonify }}
+  }
+}
+</script>

@@ -1,0 +1,61 @@
+{{- /*
+  Usage:
+    {{ partial "testimonials.html" (dict "filter" "service" "filterValue" "truck-repair" "title" "What Our Customers Say") }}
+    {{ partial "testimonials.html" (dict "filter" "location" "filterValue" "granite-city-il" "title" "What Our Customers Say") }}
+    {{ partial "testimonials.html" (dict "title" "Trusted by Fleets Across St. Louis") }}
+*/ -}}
+
+{{- $allTestimonials := site.Data.testimonials -}}
+{{- $filter := .filter | default "" -}}
+{{- $filterValue := .filterValue | default "" -}}
+{{- $title := .title | default "What Our Customers Say" -}}
+{{- $subtitle := .subtitle | default "" -}}
+
+{{- $filtered := slice -}}
+{{- if and (eq $filter "service") $filterValue -}}
+  {{- range $allTestimonials -}}
+    {{- if eq .service $filterValue -}}
+      {{- $filtered = $filtered | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if and (eq $filter "location") $filterValue -}}
+  {{- range $allTestimonials -}}
+    {{- if eq .location $filterValue -}}
+      {{- $filtered = $filtered | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if eq (len $filtered) 0 -}}
+    {{- $filtered = first 3 $allTestimonials -}}
+  {{- end -}}
+{{- else -}}
+  {{- $filtered = first 4 $allTestimonials -}}
+{{- end -}}
+
+{{- if gt (len $filtered) 0 }}
+<section class="bg-gray-50 py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+        {{ $title }}
+      </h2>
+      {{- with $subtitle }}
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">{{ . }}</p>
+      {{- end }}
+    </div>
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-{{ if le (len $filtered) 3 }}3{{ else }}4{{ end }}">
+      {{- range $filtered }}
+      <blockquote class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        {{ partial "star-rating.html" .rating }}
+        <p class="mt-4 text-sm leading-relaxed text-gray-700">
+          &ldquo;{{ .quote }}&rdquo;
+        </p>
+        <footer class="mt-4 border-t border-gray-100 pt-4">
+          <p class="text-sm font-semibold text-navy-900">{{ .name }}</p>
+          <p class="text-xs text-gray-500">{{ .company }}</p>
+        </footer>
+      </blockquote>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

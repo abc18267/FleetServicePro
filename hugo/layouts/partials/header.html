@@ -1,0 +1,58 @@
+{{- $company := site.Data.company -}}
+{{- $nav := site.Data.navigation.main -}}
+
+<!-- Top bar -->
+<div class="bg-navy-950 text-white">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between py-2 text-sm">
+    <span>{{ $company.hours.weekday }}</span>
+    <a href="tel:{{ $company.phoneClean }}" class="font-semibold hover:text-amber-400 transition-colors">
+      {{ $company.phone }}
+    </a>
+  </div>
+</div>
+
+<!-- Main header -->
+<header class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between py-4">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2">
+      <span class="text-2xl font-bold text-navy-900">
+        FleetService<span class="text-amber-500"> Pro</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+      {{- range $nav }}
+      <div class="relative group">
+        <a href="{{ .href }}" class="text-sm font-medium text-gray-700 hover:text-navy-900 transition-colors py-2">
+          {{ .label }}
+        </a>
+        {{- with .children }}
+        <div class="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+          <div class="rounded-lg border border-gray-200 bg-white py-2 shadow-lg min-w-[240px]">
+            {{- range . }}
+            <a href="{{ .href }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-navy-50 hover:text-navy-900">
+              {{ .label }}
+            </a>
+            {{- end }}
+          </div>
+        </div>
+        {{- end }}
+      </div>
+      {{- end }}
+    </nav>
+
+    <!-- CTA + mobile toggle -->
+    <div class="flex items-center gap-4">
+      <a href="tel:{{ $company.phoneClean }}" class="hidden sm:inline-flex items-center justify-center rounded-lg font-semibold transition-colors bg-amber-500 text-white hover:bg-amber-600 shadow-sm px-3 py-1.5 text-sm">
+        Get a Quote
+      </a>
+      <button type="button" id="mobile-nav-open" class="lg:hidden p-2 text-gray-700 hover:text-navy-900" aria-label="Open menu">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

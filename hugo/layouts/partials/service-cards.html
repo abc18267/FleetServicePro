@@ -1,0 +1,37 @@
+{{- $services := site.GetPage "services" -}}
+
+<section class="py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+        Our Services
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
+        Comprehensive heavy-duty truck repair and fleet maintenance
+        solutions for your business.
+      </p>
+    </div>
+    <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {{- range where site.RegularPages "Section" "services" }}
+      <article class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+        <div class="mb-4">
+          <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-amber-100 text-2xl">
+            {{- $icon := .Params.icon | default "wrench" -}}
+            {{- if eq $icon "wrench" }}&#128295;{{ end -}}
+            {{- if eq $icon "clipboard-check" }}&#128203;{{ end -}}
+            {{- if eq $icon "truck" }}&#128667;{{ end -}}
+            {{- if eq $icon "map-pin" }}&#128205;{{ end -}}
+          </div>
+          <h3 class="text-lg font-semibold text-navy-900">{{ .Title }}</h3>
+        </div>
+        <div>
+          <p class="text-sm text-gray-600">{{ .Params.shortDescription }}</p>
+          <a href="{{ .RelPermalink }}" class="mt-4 inline-block text-sm font-semibold text-amber-600 hover:text-amber-700">
+            Learn more &rarr;
+          </a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>

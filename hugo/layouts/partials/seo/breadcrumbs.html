@@ -1,0 +1,22 @@
+{{- /*
+  Usage: {{ partial "seo/breadcrumbs.html" (dict "items" (slice (dict "name" "Home" "href" "/") (dict "name" "Services" "href" "/services/")) "siteUrl" site.Params.siteUrl) }}
+*/ -}}
+{{- $items := .items -}}
+{{- $siteUrl := .siteUrl | default "https://fleetservicepro.com" -}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {{- range $i, $item := $items -}}
+    {{ if $i }},{{ end }}
+    {
+      "@type": "ListItem",
+      "position": {{ add $i 1 }},
+      "name": {{ $item.name | jsonify }},
+      "item": {{ (printf "%s%s" $siteUrl $item.href) | jsonify }}
+    }
+    {{- end }}
+  ]
+}
+</script>

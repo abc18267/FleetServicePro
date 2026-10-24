@@ -17,6 +17,11 @@ export default function AdminLoginPage() {
     setLoading(true);
 
     const supabase = createClient();
+    if (!supabase) {
+      setError("Database not configured. Supabase credentials are missing.");
+      setLoading(false);
+      return;
+    }
     const { error: authError } = await supabase.auth.signInWithPassword({
       email,
       password,

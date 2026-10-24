@@ -54,6 +54,12 @@ export async function POST(request: NextRequest) {
 
   // Insert into Supabase
   const supabase = createAdminClient();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Database not configured. Please call us at (618) 555-0142." },
+      { status: 503 }
+    );
+  }
   const { error: dbError } = await supabase.from("leads").insert({
     name: sanitized.name,
     email: sanitized.email,

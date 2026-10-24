@@ -46,6 +46,7 @@ export default function AdminDashboardPage() {
 
   async function handleLogout() {
     const supabase = createClient();
+    if (!supabase) return;
     await supabase.auth.signOut();
     router.push("/admin/login");
   }

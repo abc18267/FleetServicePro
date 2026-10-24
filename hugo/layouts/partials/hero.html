@@ -1,0 +1,24 @@
+{{- $company := site.Data.company -}}
+
+<section class="bg-navy-950 py-20 text-white lg:py-32">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+      Heavy-Duty Truck Repair
+      <br>
+      <span class="text-amber-400">Your Fleet Depends On</span>
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+      {{ $company.stats.yearsInBusiness }}+ years of expert truck repair and fleet
+      maintenance in the greater St. Louis metro area. ASE-certified
+      technicians. 24/7 mobile service.
+    </p>
+    <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+      <a href="#contact" class="inline-flex items-center justify-center rounded-lg font-semibold transition-colors bg-amber-500 text-white hover:bg-amber-600 shadow-sm px-8 py-3.5 text-lg">
+        Get a Free Quote
+      </a>
+      <a href="tel:{{ $company.phoneClean }}" class="inline-flex items-center justify-center rounded-lg font-semibold transition-colors border-2 border-white text-white hover:bg-white/10 px-8 py-3.5 text-lg">
+        Call {{ $company.phone }}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+{{- /*
+  Replaces the lead capture form with direct contact information.
+  Usage:
+    {{ partial "contact-info.html" (dict "title" "Get a Free Quote" "context" "Tell us about your fleet needs.") }}
+*/ -}}
+
+{{- $company := site.Data.company -}}
+{{- $title := .title | default "Get a Free Quote" -}}
+{{- $context := .context | default "Tell us about your fleet needs and we'll get back to you within 24 hours." -}}
+
+<section id="contact" class="py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">
+        {{ $title }}
+      </h2>
+      <p class="mt-4 text-lg text-gray-600">{{ $context }}</p>
+      <div class="mt-8 space-y-4">
+        <a href="tel:{{ $company.phoneClean }}" class="inline-flex items-center justify-center rounded-lg font-semibold transition-colors bg-amber-500 text-white hover:bg-amber-600 shadow-sm px-8 py-3.5 text-lg">
+          Call {{ $company.phone }}
+        </a>
+        <p class="text-gray-600">or email us at</p>
+        <a href="mailto:{{ $company.email }}" class="text-lg font-semibold text-navy-900 hover:text-amber-600 transition-colors">
+          {{ $company.email }}
+        </a>
+      </div>
+      <div class="mt-8 text-sm text-gray-500">
+        <p>{{ $company.hours.weekday }}</p>
+        <p>{{ $company.hours.saturday }}</p>
+        <p>{{ $company.hours.sunday }}</p>
+      </div>
+    </div>
+  </div>
+</section>

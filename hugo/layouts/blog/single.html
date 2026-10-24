@@ -1,0 +1,65 @@
+{{ define "main" }}
+  {{- $company := site.Data.company -}}
+
+  {{- partial "seo/blog-posting.html" . -}}
+  {{- partial "seo/breadcrumbs.html" (dict "items" (slice (dict "name" "Home" "href" "/") (dict "name" "Blog" "href" "/blog/") (dict "name" .Title "href" .RelPermalink)) "siteUrl" site.Params.siteUrl) -}}
+
+  <section class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="mx-auto max-w-3xl mb-10">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-gray-100 text-gray-800">
+            {{ .Params.category }}
+          </span>
+          <time datetime="{{ .Params.date }}" class="text-sm text-gray-500">
+            {{ .Date.Format "January 2, 2006" }}
+          </time>
+        </div>
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl mb-4">
+          {{ .Title }}
+        </h1>
+        <p class="text-gray-500">By {{ .Params.author }}</p>
+      </div>
+
+      <!-- Content -->
+      <article class="mx-auto max-w-3xl prose prose-lg prose-gray prose-headings:text-gray-900 prose-a:text-amber-600 prose-a:no-underline hover:prose-a:underline">
+        {{ .Content }}
+      </article>
+
+      <!-- CTA -->
+      <div class="mx-auto max-w-3xl mt-16 rounded-xl bg-navy-50 p-8 text-center">
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Need help with your fleet?</h2>
+        <p class="text-gray-600 mb-6">
+          FleetService Pro provides expert heavy-duty truck repair and fleet
+          maintenance services throughout the greater St. Louis area.
+        </p>
+        <a href="tel:{{ $company.phoneClean }}" class="inline-flex items-center justify-center rounded-lg font-semibold transition-colors bg-amber-500 text-white hover:bg-amber-600 shadow-sm px-5 py-2.5 text-base">
+          Get a Free Quote
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      {{ $related := where site.RegularPages "Section" "blog" | first 3 }}
+      {{ $currentSlug := .File.ContentBaseName }}
+      {{ $relatedFiltered := slice }}
+      {{ range $related }}
+        {{ if ne .File.ContentBaseName $currentSlug }}
+          {{ $relatedFiltered = $relatedFiltered | append . }}
+        {{ end }}
+      {{ end }}
+      {{ $relatedFiltered = first 2 $relatedFiltered }}
+
+      {{ if gt (len $relatedFiltered) 0 }}
+      <div class="mt-20">
+        <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">More from our blog</h2>
+        <div class="grid gap-8 sm:grid-cols-2 max-w-4xl mx-auto">
+          {{ range $relatedFiltered }}
+            {{ partial "post-card.html" . }}
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

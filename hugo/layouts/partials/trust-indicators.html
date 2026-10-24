@@ -1,0 +1,24 @@
+{{- $company := site.Data.company -}}
+
+<section class="bg-gray-50 py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+      <div class="text-center">
+        <p class="text-3xl font-bold text-navy-900 lg:text-4xl">{{ $company.stats.yearsInBusiness }}+</p>
+        <p class="mt-1 text-sm font-medium text-gray-600">Years Experience</p>
+      </div>
+      <div class="text-center">
+        <p class="text-3xl font-bold text-navy-900 lg:text-4xl">{{ $company.stats.fleetsServed }}+</p>
+        <p class="mt-1 text-sm font-medium text-gray-600">Fleets Served</p>
+      </div>
+      <div class="text-center">
+        <p class="text-3xl font-bold text-navy-900 lg:text-4xl">{{ lang.FormatNumber 0 $company.stats.trucksRepaired }}+</p>
+        <p class="mt-1 text-sm font-medium text-gray-600">Trucks Repaired</p>
+      </div>
+      <div class="text-center">
+        <p class="text-3xl font-bold text-navy-900 lg:text-4xl">{{ $company.stats.certifiedTechnicians }}</p>
+        <p class="mt-1 text-sm font-medium text-gray-600">Certified Techs</p>
+      </div>
+    </div>
+  </div>
+</section>
